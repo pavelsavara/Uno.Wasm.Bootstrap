@@ -137,6 +137,7 @@ namespace Uno.Wasm.Bootstrap
 		public string FetchRetries { get; set; } = "1";
 
 		public bool EnableThreads { get; set; }
+		public bool LegacyHotReload { get; set; }
 
 		public bool VfsFrameworkAssemblyLoad { get; set; }
 
@@ -603,6 +604,7 @@ namespace Uno.Wasm.Bootstrap
 				config.AppendLine($"config.uno_pwa_precache_exclude = {JsStringHelper.ToJsStringArray(PWAPrecacheExclude)};");
 				config.AppendLine($"config.offline_files = ['{WebAppBasePath}', {offlineFiles}];");
 				config.AppendLine($"config.uno_shell_mode = \"{_shellMode}\";");
+				config.AppendLine($"config.uno_legacy_hot_reload = {LegacyHotReload.ToString().ToLowerInvariant()};");
 				config.AppendLine($"config.uno_debugging_enabled = {(!Optimize).ToString().ToLowerInvariant()};");
 				config.AppendLine($"config.uno_enable_tracing = {EnableTracing.ToString().ToLowerInvariant()};");
 				config.AppendLine($"config.uno_load_all_satellite_resources = {LoadAllSatelliteResources.ToString().ToLowerInvariant()};");

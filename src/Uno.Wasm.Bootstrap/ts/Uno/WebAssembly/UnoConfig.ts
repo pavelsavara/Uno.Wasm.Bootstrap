@@ -23,6 +23,8 @@
 
 		uno_shell_mode: string;
 
+		uno_legacy_hot_reload?: boolean;
+
 		environmentVariables?: {
 			[i: string]: string;
 		};

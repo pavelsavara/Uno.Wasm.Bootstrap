@@ -195,7 +195,7 @@ namespace Uno.WebAssembly.Bootstrap {
 		}
 
 		private async setupHotReload() {
-			if (Bootstrapper.ENVIRONMENT_IS_WEB && this.hasDebuggingEnabled()) {
+			if (Bootstrapper.ENVIRONMENT_IS_WEB && this._unoConfig.uno_legacy_hot_reload && this.hasDebuggingEnabled()) {
 				await HotReloadSupport.tryInitializeExports(this._context.getAssemblyExports);
 
 				this._hotReloadSupport = new HotReloadSupport(this._context, this._unoConfig);

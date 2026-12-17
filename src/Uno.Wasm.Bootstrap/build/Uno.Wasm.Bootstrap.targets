@@ -159,7 +159,14 @@
 
 	<Target Name="_UnoInjectHotReloadSupport"
 			BeforeTargets="ResolveRuntimePackAssets"
-			Condition=" '$(Optimize)' != 'true' AND '$([System.String]::Copy($(WasmShellMode)).ToLowerInvariant())' != 'webworker' ">
+			Condition=" '$(UseMonoRuntime)' != 'false' AND '$(Optimize)' != 'true' AND '$(WasmEnableHotReload)' != 'false'
+				AND '$(EnableHotReloadInRuntimeConfigDevFile)' != 'false'
+				AND '$(WasmShellMode)' != 'WebWorker'
+				AND ($([MSBuild]::VersionLessThan($([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')), '10.0'))
+					OR '$(HotReloadBrowserToolsUseSdkHotReloadAgent)' != 'true' OR !Exists('$(HotReloadBrowserToolsInitializerFile)')) ">
+		<PropertyGroup>
+			<_UnoLegacyHotReload>true</_UnoLegacyHotReload>
+		</PropertyGroup>
 		<ItemGroup>
 			<Reference Include="Uno.Wasm.MetadataUpdater"
 					   HintPath="$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'tools', 'support'))Uno.Wasm.MetadataUpdater.dll"
@@ -415,7 +422,8 @@
 
 	<Target Name="GenerateUnoWasmAssets"
 		BeforeTargets="ResolveStaticWebAssetsInputs;ResolveJSModuleStaticWebAssets;ResolveJsInitializerModuleStaticWebAssets;_UnoWasmNativeForBuild"
-		DependsOnTargets="_UnoAdjustCompatibility">
+		DependsOnTargets="_UnoAdjustCompatibility"
+		Condition=" '$(DesignTimeBuild)' != 'true' ">
 
 		<ItemGroup>
 			<!-- Filter ReferenceCopyLocalPaths as it may contain pdbs as well -->
@@ -465,6 +473,7 @@
 			RunAOTCompilation="$(RunAOTCompilation)"
 			ExistingStaticWebAsset="@(StaticWebAsset)"
 			Optimize="$(Optimize)"
+			LegacyHotReload="$(_UnoLegacyHotReload)"
 			WasmBuildNative="$(WasmBuildNative)"
 			WasmShellMode="$(WasmShellMode)"
 			WebAppBasePath="$(WasmShellWebAppBasePath)"

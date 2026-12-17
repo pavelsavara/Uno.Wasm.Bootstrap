@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.JavaScript;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using WebAssembly;
@@ -17,6 +18,7 @@ using WebAssembly;
 namespace Uno.Wasm.MetadataUpdate
 {
 	[EditorBrowsable(EditorBrowsableState.Never)]
+	[SupportedOSPlatform("browser")]
 	public static partial class WebAssemblyHotReload
 	{
 		private static bool _linkerEnabled;
